@@ -7,23 +7,21 @@ import com.keykick.fit_analyzer.entity.command.BodyProfileSaveCommand;
 import com.keykick.fit_analyzer.service.BodyProfileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 
-@RestController("/body-profiles")
+@RestController
 @RequiredArgsConstructor
+@RequestMapping("/body-profiles")
 public class BodyProfileController {
 
     private final BodyProfileService bodyProfileService;
 
     // 신체 정보 등록
     @PostMapping
-    public ResponseEntity<Void> saveBodyProfile(BodyProfileSaveDto dto) {
+    public ResponseEntity<Void> saveBodyProfile(@RequestBody BodyProfileSaveDto dto) {
         BodyProfileSaveCommand command = dto.toCommand();
         Long id = bodyProfileService.saveBodyProfile(command);
 
