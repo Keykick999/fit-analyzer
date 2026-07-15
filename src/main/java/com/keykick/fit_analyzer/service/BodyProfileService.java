@@ -1,5 +1,7 @@
 package com.keykick.fit_analyzer.service;
 
+import com.keykick.fit_analyzer.common.exception.BusinessException;
+import com.keykick.fit_analyzer.common.exception.ErrorCode;
 import com.keykick.fit_analyzer.entity.BodyProfile;
 import com.keykick.fit_analyzer.entity.command.BodyProfileSaveCommand;
 import com.keykick.fit_analyzer.repository.BodyProfileRepository;
@@ -24,8 +26,7 @@ public class BodyProfileService {
     // 신체 정보 조회
     @Transactional(readOnly = true) // dirty checking 하지 않도록
     public BodyProfile getBodyProfileById(Long id) {
-        // TODO custom exception으로 바꾸기
         return bodyProfileRepository.findById(id)
-                .orElseThrow(() -> new IllegalStateException("body profile not found"));
+                .orElseThrow(() -> new BusinessException(ErrorCode.BODY_PROFILE_NOT_FOUND, "신체 정보가 존재하지 않습니다."));
     }
 }
